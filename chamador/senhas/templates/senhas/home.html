@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Senhas</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+        .container {
+            text-align: center;
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        button, input, select {
+            cursor: pointer;
+            margin: 10px;
+            padding: 10px 20px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+        button:hover, input:hover, select:hover {
+            cursor: pointer;
+            background-color: #eee;
+        }
+        .senha {
+            margin: 10px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: inline-block;
+            color: #fff;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+        .senha:hover {
+            transform: scale(1.05);
+        }
+        .branca { background-color: #fff; color: #000; }
+        .amarela { background-color: #FFD700; color: #000; }
+        .rosa { background-color: #FF69B4; color: #fff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Gerador de Senhas</h1>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Adicionar Senha</button>
+        </form>
+
+        <h2>Últimas Senhas</h2>
+        <div>
+            {% for senha in senhas %}
+                <div class="senha {{ senha.cor }}">
+                    {{ senha.numero }} - {{ senha.paciente  }} ({{ senha.cor|capfirst }})
+                </div>
+            {% empty %}
+                <p>Nenhuma senha cadastrada.</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
